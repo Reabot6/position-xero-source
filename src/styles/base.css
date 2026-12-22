@@ -1,0 +1,199 @@
+:root {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #f4f5f5;
+  background: #080a0c;
+  font-synthesis: none;
+  --orange: #ff681c;
+  --cyan: #20e4f3;
+  --ink: #182027;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Archivo', Arial, Helvetica, sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input {
+  outline-offset: 5px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--orange);
+}
+.backdrop,
+#grid,
+#three,
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.backdrop {
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 48%, #151a1e 0%, #090b0d 48%, #060809 100%);
+  transition: opacity 0.35s;
+}
+#grid {
+  z-index: 1;
+}
+#three {
+  z-index: 2;
+}
+#three canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#three.fallback svg {
+  position: absolute;
+  width: 43vw;
+  height: 65vh;
+  left: 28.5%;
+  top: 17%;
+  color: #555e65;
+  filter: drop-shadow(10px 12px 6px #222);
+}
+.grain {
+  z-index: 3;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+header {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 118px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.2s;
+  color: #f5f5f5;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+.brand svg {
+  width: 21px;
+  height: 21px;
+}
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: absolute;
+  left: 52%;
+  transform: translateX(-50%);
+}
+.top-links a,
+.eyebrow,
+.scene-nav,
+.scroll-hint,
+.service-tags,
+.pill,
+.proof-kind span,
+.chips,
+.text-link,
+.steps i,
+.position-list i {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.top-links a {
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.73;
+}
+.top-links a:hover,
+.scene-nav a:hover {
+  opacity: 1;
+  color: var(--orange);
+}
+.whatsapp,
+.pill {
+  background: var(--orange);
+  color: #15100c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.whatsapp {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.12em;
+  padding: 14px 21px;
+}
+.whatsapp:hover,
+.pill:hover {
+  background: #ff8245;
+  transform: translateY(-2px);
+}
+.menu-toggle,
+.mobile-menu {
+  display: none;
+}
+main {
+  position: relative;
+  z-index: 4;
+}
+.scene {
+  position: relative;
+}
+.sticky {
+  height: 100vh;
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+.hero {
+  height: 230vh;
+}
+.proof {
+  height: 680vh;
+}
+.position,
+.calculator {
+  height: 155vh;
+}
+.method,
+.services {
+  height: 165vh;
+}
