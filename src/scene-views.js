@@ -14,11 +14,11 @@ export const sceneViews = html`
       </div>
       <aside class="news">
         <h3>News</h3>
-        <a href="https://www.positionxero.com/blog"
+        <a href="https://www.positionxero.com/blog/local-or-national-seo"
           ><small>2026 12.16</small>Local SEO or national SEO: which does your business need?</a
-        ><a href="https://www.positionxero.com/blog"
+        ><a href="https://www.positionxero.com/blog/does-blogging-help-seo"
           ><small>2026 12.09</small>Does blogging still help SEO for a small business?</a
-        ><a href="https://www.positionxero.com/blog"
+        ><a href="https://www.positionxero.com/blog/pay-monthly-website-south-africa"
           ><small>2026 12.08</small>Paying for your website monthly: what to check before you
           sign</a
         >
@@ -41,10 +41,17 @@ export const sceneViews = html`
           >Your website built free: see the packages</a
         >
       </div>
+      <div class="stakes-copy">
+        <span>Right now, someone within 16 km of you is searching for exactly what you do.</span>
+        <span>They’ll call whoever looks like the answer.</span>
+        <span>Today that’s an ad, a map pin, and increasingly a sentence an AI wrote about your competitor.</span>
+        <small>POSITION ZERO IS WHERE THAT DECISION GETS MADE</small>
+      </div>
     </div>
   </section>
   <section id="proof" class="scene proof">
     <div class="sticky">
+      <div class="scene-wash" aria-hidden="true"></div>
       <div class="carousel">
         ${projects
           .map(
@@ -92,6 +99,7 @@ export const sceneViews = html`
       <div class="calc">
         <div class="eyebrow accent">Free tool</div>
         <h2>How much revenue are<br />missed leads costing you?</h2>
+        <p class="calc-intro">Set your own three numbers to see what a month of qualified leads would be worth to your business.</p>
         <label
           >What’s a new customer worth to you?<strong id="value0">R2,500</strong
           ><input type="range" min="250" max="20000" step="250" value="2500" id="range0" /><span
@@ -190,9 +198,18 @@ export const sceneViews = html`
         <p>
           Search work for Google results, AI Overviews and the answers ChatGPT and Perplexity give,
           so the people already searching for what you do can find your site. Technical, on-page and
-          content SEO plus AI-answer optimisation.
+          content SEO plus AI-answer optimisation, because a growing share of your buyers ask a
+          model before they ever open a search box.
         </p>
         <small>Position zero on Google. Named source in AI answers.</small>
+      </div>
+      <div class="cognexa-panel">
+        <div class="cognexa-content">
+          <div class="eyebrow">Where our AI search work comes from</div>
+          <h2><a href="https://www.cognexa.co.za">Cognexa <span>(↗)</span></a></h2>
+          <p>We build AI systems for a living. That’s our second company, <a href="https://www.cognexa.co.za">cognexa.co.za</a>. It’s why optimising for AI search (ChatGPT, Perplexity, Google AI Overviews) ships with every engagement here instead of appearing as a line item.</p>
+        </div>
+        <div class="cognexa-tags">Automation<br />AI search optimisation<br />Custom AI builds</div>
       </div>
     </div>
   </section>

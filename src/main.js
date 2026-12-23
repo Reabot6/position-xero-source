@@ -7,7 +7,15 @@ import './style.css';
 import { renderPage } from './page.js';
 import { initUI } from './ui.js';
 import { initScenes } from './scenes.js';
+import { initLoading } from './loading.js';
+import { initOutro } from './outro.js';
+import { initCursor } from './cursor.js';
+import { initBinaryTrail } from './binary-trail.js';
 
+initLoading();
 renderPage();
 initUI();
+initOutro();
+initCursor();
+initBinaryTrail();
 initScenes();

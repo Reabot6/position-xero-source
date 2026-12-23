@@ -14,3 +14,18 @@ export function revenueEstimate(customerValue, leads, closePercent) {
   const monthly = customerValue * customers;
   return { customers, monthly, yearly: monthly * 12 };
 }
+
+export function textureFrame(section, progress, project) {
+  const service = section === 5;
+  const phase = service ? clamp((progress * 6.4 - .6) / .8) : clamp(project, 0, 6);
+  const index = service ? 7 + Math.min(1, Math.floor(phase)) : Math.min(6, Math.floor(phase));
+  const first = service ? 7 : 0;
+  const last = service ? 9 : 6;
+  const fraction = phase % 1;
+  return {
+    index, fraction,
+    next: Math.min(last, index + 1),
+    previous: Math.max(first, index - (fraction > .5 ? 0 : 1)),
+    following: Math.min(last, index + 2),
+  };
+}

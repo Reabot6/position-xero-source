@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clamp, fade, revenueEstimate, sceneProgress } from '../src/math.js';
+import { clamp, fade, revenueEstimate, sceneProgress, textureFrame } from '../src/math.js';
 
 test('clamp keeps values inside the requested interval', () => {
   assert.equal(clamp(-1), 0);
@@ -26,4 +26,14 @@ test('the calculator matches the default reference values', () => {
     monthly: 11250,
     yearly: 135000,
   });
+});
+
+test('texture transitions are deterministic when scrolling backwards', () => {
+  const middle = textureFrame(1, 0, 1.75);
+  assert.deepEqual(middle, { index: 1, fraction: .75, next: 2, previous: 1, following: 3 });
+  assert.equal(textureFrame(1, 0, 6).next, 6);
+  assert.equal(textureFrame(5, 0, 0).index, 7);
+  assert.equal(textureFrame(5, 1.41 / 6.4, 0).index, 8);
+  assert.equal(textureFrame(5, 1, 0).next, 9);
+  assert.deepEqual(textureFrame(1, 0, 1.75), middle);
 });

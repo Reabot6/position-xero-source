@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .vercel/
+
+# Local reference download and investigation documentation
+/positionxero-experience-clone/
+/docs/

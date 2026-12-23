@@ -11,9 +11,13 @@ export function initScenes() {
   const frames = [...document.querySelectorAll('.service-frame')];
   const intro = ['.wordmark', '.intro-copy', '.news', '.scroll-hint'].map(select);
   const demand = select('.demand-copy');
+  const stakes = select('.stakes-copy');
+  const wash = select('.scene-wash');
+  const lightCopies = [...document.querySelectorAll('.light .light-inner, .calc')];
   const holo = select('.holo');
   const backdrop = select('.backdrop');
   const serviceVisual = select('.service-visual');
+  const cognexa = select('.cognexa-panel');
   const proofKind = select('.proof-kind strong');
   const proofTag = select('.proof-kind span');
   const proofTitle = select('.project-link');
@@ -85,11 +89,12 @@ export function initScenes() {
       if (scrollY >= bound.top - 1) scene = index;
     });
     const progress = sceneProgress(scrollY, bounds[scene].top, bounds[scene].height, height);
-    const pastScenes = scrollY >= tailTop - height * 0.25;
+    const pastScenes = scrollY >= tailTop;
+    const lightTransition = scene === 1 && (scrollY - bounds[1].top) / height > 6.8;
     const sceneChanged = scene !== lastScene;
+    document.body.classList.toggle('is-light', (lightTransition || scene >= 2 && scene <= 4) && !pastScenes);
 
     if (sceneChanged || pastScenes !== lastTail) {
-      document.body.classList.toggle('is-light', scene >= 2 && scene <= 4 && !pastScenes);
       document.body.classList.toggle('past-scenes', pastScenes);
       document.body.classList.toggle('dark-tail', pastScenes);
       document.body.classList.toggle('service-scene', scene === 5 && !pastScenes);
@@ -114,10 +119,10 @@ export function initScenes() {
       holo.style.transform = `translateX(${Math.sin((scrollY / height) * 0.3) * 2}%) scale(${scene === 0 ? 1 : 1.15})`;
     }
 
-    const heroProgress = sceneProgress(scrollY, 0, bounds[0].height, height);
+    const heroProgress = scrollY / height;
     if (scene === 0) {
-      const introOpacity = 1 - fade(heroProgress, 0.07, 0.22);
-      const demandOpacity = fade(heroProgress, 0.13, 0.28) * (1 - fade(heroProgress, 0.78, 1));
+      const introOpacity = 1 - fade(heroProgress, .88, 1.3);
+      const demandOpacity = fade(heroProgress, 1.05, 1.45) * (1 - fade(heroProgress, 2.35, 2.7));
       intro.forEach((element) => {
         element.style.opacity = introOpacity;
         element.style.visibility = introOpacity < 0.02 ? 'hidden' : 'visible';
@@ -125,24 +130,66 @@ export function initScenes() {
       demand.style.opacity = demandOpacity;
       demand.style.visibility = demandOpacity < 0.02 ? 'hidden' : 'visible';
       demand.style.transform = `translateY(${(1 - demandOpacity) * 24}px)`;
+      const stakeOpacity = fade(heroProgress, 2.45, 2.85) * (1 - fade(heroProgress, 3.4, 3.71));
+      stakes.style.opacity = stakeOpacity;
+      stakes.style.visibility = stakeOpacity < .02 ? 'hidden' : 'visible';
+      [...stakes.children].forEach((line, index) => {
+        line.style.opacity = fade(heroProgress, 2.45 + index * .12, 2.75 + index * .12);
+      });
     }
 
+    let project = 0;
     if (scene === 1) {
-      positionCards(progress * (projects.length - 1));
+      const local = (scrollY - bounds[1].top) / height;
+      project = clamp(local / 6.3) * (projects.length - 1);
+      positionCards(project);
+      const exit = fade(local, 6.0, 7.2);
+      wash.style.clipPath = `ellipse(${exit * 170}% ${exit * 130}% at 50% 120%)`;
+      select('.proof-copy').style.opacity = 1 - fade(local, 6.2, 6.7);
     }
 
     if (scene === 5) {
-      const serviceProgress = fade(progress, 0.35, 0.65);
+      const local = (scrollY - bounds[5].top) / height;
+      const serviceProgress = fade(local, .6, 1.4);
+      const panelProgress = fade(local, 3.65, 4.4);
+      cognexa.style.opacity = panelProgress;
+      cognexa.style.visibility = panelProgress > .02 ? 'visible' : 'hidden';
+      cognexa.style.transform = `scale(${1.04 - panelProgress * .04})`;
+      cognexa.inert = panelProgress < .95;
       frames.forEach((frame, index) => {
         const opacity = index === 0 ? 1 - serviceProgress : serviceProgress;
-        frame.style.opacity = opacity;
+        frame.style.opacity = opacity * (1 - panelProgress);
         frame.style.transform = `translateY(${(1 - opacity) * 20}px)`;
       });
       serviceVisual.classList.toggle('search-visual', serviceProgress > 0.5);
     }
 
-    targetMotion = scene === 0 ? heroProgress * 1.7 : 1.7 + progress * 5.5;
-    return scene < 2 && !pastScenes;
+    if (scene >= 2 && scene <= 4) {
+      const local = (scrollY - bounds[scene].top) / height;
+      const copy = lightCopies[scene - 2];
+      const enter = 1;
+      const exit = scene === 4 ? 1 - fade(local, 1.8, 3.3) : 1;
+      copy.style.opacity = enter * exit;
+      copy.style.transform = `translateY(${(1 - enter) * 28}px)`;
+      if (scene === 4) {
+        [...copy.querySelectorAll('.steps article')].forEach((row, index) => {
+          const leave = fade(local, 2.0 + index * .16, 2.8 + index * .16);
+          row.style.opacity = 1 - leave;
+          row.style.transform = `translateY(${-leave * 18}px)`;
+        });
+        const remaining = 1 - fade(local, 2.1, 4.3);
+        copy.closest('.sticky').style.clipPath = remaining === 1
+          ? 'none'
+          : `ellipse(${remaining * 170}% ${remaining * 150}% at 50% 120%)`;
+      }
+    }
+
+    document.body.classList.toggle('cognexa-scene', scene === 5 && !pastScenes && (scrollY - bounds[5].top) / height > 4.0);
+
+    targetMotion = scrollY / height;
+    const serviceLocal = scene === 5 ? (scrollY - bounds[5].top) / height : 0;
+    sculpture?.setState({ section: scene, progress: scene === 5 ? serviceLocal / 6.4 : progress, project });
+    return (scene < 2 || scene === 2 || scene === 4 || scene === 5) && !pastScenes;
   }
 
   function schedule() {
@@ -152,7 +199,7 @@ export function initScenes() {
   function render(time) {
     frameRequest = 0;
     const scrollY = window.scrollY;
-    let showSculpture = lastScene < 2 && !lastTail;
+    let showSculpture = (lastScene < 2 || lastScene === 2 || lastScene === 4 || lastScene === 5) && !lastTail;
     const scrollChanged = scrollY !== lastScroll;
     if (scrollChanged) {
       showSculpture = updateInterface(scrollY);
@@ -185,6 +232,7 @@ export function initScenes() {
   import('./sculpture.js')
     .then(({ createSculpture }) => {
       sculpture = createSculpture(width, height, schedule);
+      lastScroll = -1;
       schedule();
     })
     .catch(() => {

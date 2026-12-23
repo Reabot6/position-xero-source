@@ -1,7 +1,17 @@
 import { html } from './html.js';
 
 export const contentView = html`<div id="about" class="after">
-    <section class="founders">
+    <section class="founders" id="founders">
+      <div class="eyebrow accent">Who you’re working with</div>
+      <h2>Founder-led, with open-book reporting</h2>
+      <dl class="stats">
+        <div><dt>100%</dt><dd>Open-book reporting on every rand</dd></div>
+        <div><dt>24h</dt><dd>To reply to every enquiry</dd></div>
+        <div><dt>0</dt><dd>Long-term contracts required</dd></div>
+        <div><dt>7 days</dt><dd>To a live package site, once we have your details</dd></div>
+      </dl>
+      <div class="founder-chips"><span>Month-to-month</span><span>No lock-in contracts</span><span>Founder-led</span></div>
+      <div class="founders-body">
       <figure class="founder-photo">
         <img
           src="${import.meta.env.BASE_URL}images/founders.webp"
@@ -14,11 +24,11 @@ export const contentView = html`<div id="about" class="after">
         <figcaption>RONNIE JAMES BOTES &amp; KEEGAN SHANE HAUMANN, CO-FOUNDERS</figcaption>
       </figure>
       <div class="founder-copy">
-        <div class="eyebrow accent">Who you’re working with</div>
-        <h2>Founder-led, with open-book reporting</h2>
         <p>
-          Position Xero is founder-led. Ronnie James Botes and Keegan Shane Haumann started it and
-          still run it. We set this agency up so you see everything: every rand, every lead, every
+          Position Xero is founder-led: Ronnie James Botes and Keegan Shane Haumann started it and
+          still run it. Before this, we worked inside an international company whose whole business
+          was what we do now: lead generation, web development and SEO. Keegan came from full-stack
+          development, Ronnie from web builds and SEO. We set this agency up so you see everything: every rand, every lead, every
           report. Day to day you work with the person who runs your service, and a founder stays
           close to the account.
         </p>
@@ -43,6 +53,7 @@ export const contentView = html`<div id="about" class="after">
         </p>
         <a class="text-link" href="https://www.positionxero.com/about">Our Full Story →</a>
         <a class="text-link" href="https://www.positionxero.com/contact">Work With Us →</a>
+      </div>
       </div>
     </section>
     <section>
@@ -116,13 +127,17 @@ export const contentView = html`<div id="about" class="after">
         ]
           .map(
             ([t, d, l]) =>
-              html`<article>
+              html`<a class="ledger-card" href="https://www.positionxero.com/${l}"><article>
                 <h3>${t}</h3>
                 <p>${d}</p>
-                <a class="text-link" href="https://www.positionxero.com/${l}">Explore →</a>
-              </article>`,
+                <span class="text-link">${({ 'Web development & landing pages': 'Explore Web Development →', 'AI & traditional SEO': 'Explore SEO →', 'LLM SEO': 'Explore LLM SEO →', 'Something bigger': 'Tell us what you need →' })[t] || 'Priced on your brief →'}</span>
+              </article></a>`,
           )
           .join('')}
+      </div>
+      <div class="section-actions">
+        <a class="pill" href="https://www.positionxero.com/packages">See the packages →</a>
+        <a class="text-link" href="https://wa.me/27662412155">WhatsApp us →</a>
       </div>
     </section>
     <section>
@@ -135,16 +150,20 @@ export const contentView = html`<div id="about" class="after">
             We measure cost per lead, return on ad spend and revenue so every conversation starts
             with the numbers that affect your bottom line.
           </p>
+          <small>NO VANITY METRICS</small>
         </article>
         <article>
           <h3>No lock-in contracts</h3>
           <p>
             Month-to-month agreements only. We earn your business every single month with results.
+            We never trap you in a 12-month retainer.
           </p>
+          <small>NO LOCK-IN</small>
         </article>
         <article>
           <h3>Full transparency</h3>
           <p>You see every rand spent and every decision we make, in plain-English reports.</p>
+          <small>OPEN-BOOK REPORTING</small>
         </article>
       </div>
     </section>
@@ -163,6 +182,7 @@ export const contentView = html`<div id="about" class="after">
             Tell us about your business and what you need. We point you to the package that fits, or
             price your brief if it’s bigger.
           </p>
+          <small>NO FORMS OR CALLS NEEDED. WE REPLY WITHIN 24 HOURS.</small>
         </article>
         <article>
           <i>02</i>
@@ -171,6 +191,7 @@ export const contentView = html`<div id="about" class="after">
             Pick a package, or for bigger work we write down what we’ll build, the price and the
             timeline before you sign.
           </p>
+          <small>NOTHING STARTS UNTIL YOU’VE SAID YES.</small>
         </article>
         <article>
           <i>03</i>
@@ -179,6 +200,7 @@ export const contentView = html`<div id="about" class="after">
             We build it, put it live and keep looking after it, with the changes, posts and reports
             your package includes.
           </p>
+          <small>PACKAGE SITES GO LIVE WITHIN 7 DAYS OF GETTING YOUR DETAILS.</small>
         </article>
       </div>
     </section>
@@ -215,10 +237,18 @@ export const contentView = html`<div id="about" class="after">
         ]
           .map(
             ([t, l]) =>
-              html`<article>
+              html`<a class="ledger-card" href="https://www.positionxero.com/${l}"><article>
                 <h3>${t}</h3>
-                <a class="text-link" href="https://www.positionxero.com/${l}">See the page →</a>
-              </article>`,
+                <p>${({
+                  'SEO, South Africa': 'Local SEO for South African service businesses, how to read an SEO quote, and how AI answers pick which businesses to name.',
+                  'Web developers, South Africa': 'Every package site coded by hand from our own designs, built free, then from $49.90 a month, live in 7 days.',
+                  'Click-to-WhatsApp ads': 'Meta campaigns that open a chat instead of asking for a form fill.',
+                  'Pretoria & Centurion': 'Websites built in code for Pretoria and Centurion businesses.',
+                  'Johannesburg & East Rand': 'Websites for Johannesburg, Sandton and East Rand businesses.',
+                  'AI SEO, South Africa': 'Getting your facts into ChatGPT, Google AI Overviews and Perplexity answers.',
+                })[t]}</p>
+                <span class="text-link">See the page →</span>
+              </article></a>`,
           )
           .join('')}
       </div>
@@ -253,7 +283,7 @@ export const contentView = html`<div id="about" class="after">
         ]
           .map(
             ([category, t, description, l, image]) =>
-              html`<article class="blog-card">
+              html`<a class="ledger-card" href="https://www.positionxero.com/${l}"><article class="blog-card">
                 <img
                   src="${import.meta.env.BASE_URL}images/${image}"
                   alt=""
@@ -266,39 +296,37 @@ export const contentView = html`<div id="about" class="after">
                   <span class="eyebrow">${category}</span>
                   <h3>${t}</h3>
                   <p>${description}</p>
-                  <a class="text-link" href="https://www.positionxero.com/${l}">Read the guide →</a>
+                  <span class="text-link">${category === 'Web Design' ? 'Read the breakdown →' : category === 'Guide' ? 'Read the analysis →' : 'Read the guide →'}</span>
                 </div>
-              </article>`,
+              </article></a>`,
           )
           .join('')}
       </div>
+      <a class="pill outline" href="https://www.positionxero.com/blog/">Read the blog →</a>
     </section>
     <section class="outro">
+      <canvas class="outro-art" aria-hidden="true"></canvas>
+      <div class="outro-copy">
       <h2>Your free website, built in code.</h2>
       <p>
-        We build it free, then from R499 a month to host it and look after it. No contract. Bigger
+        We build it free, then from $49.90 a month to host it and look after it. No contract. Bigger
         projects are priced on your brief.
       </p>
       <a class="pill" href="https://www.positionxero.com/packages">See the packages</a>
+      <p class="outro-contact">Or call <a href="tel:+27662412155">+27 66 241 2155</a></p>
+      <p class="outro-contact">Just need a website? <a href="https://www.positionxero.com/packages">See our packages</a></p>
+      <small>CENTURION, GAUTENG · WE REPLY WITHIN 24 HOURS</small>
+      </div>
     </section>
   </div>
   <footer class="site-footer">
-    <div class="footer-lead">
-      <div>
-        <div class="eyebrow accent">Ready when you are</div>
-        <h2>Let’s get you more leads.</h2>
-        <a class="pill" href="https://www.positionxero.com/contact">Work With Us →</a>
-      </div>
-      <strong aria-label="Position Xero">XERO</strong>
-    </div>
     <div class="footer-links">
-      <a class="brand" href="https://www.positionxero.com">POSITION XERO</a>
-      <nav aria-label="Footer navigation">
-        <a href="https://www.positionxero.com/packages">Packages</a
-        ><a href="https://www.positionxero.com/blog/">Blog</a
-        ><a href="https://www.positionxero.com/work">Work</a
-        ><a href="https://www.positionxero.com/contact">Contact</a>
-      </nav>
-      <p>© 2026 POSITION XERO · CENTURION, GAUTENG, SOUTH AFRICA</p>
+      ${[
+        ['Home', ['Home','/'], ['Packages','/packages'], ['Blog','/blog/'], ['Work','/work'], ['SEO Packages','/seo']],
+        ['About', ['About','/about'], ['Cognexa','/cognexa'], ['Contact','/contact'], ['How We Work','/how-we-work'], ['FAQ','/faq']],
+        ['Markets', ['Web Design South Africa','/web-design-south-africa'], ['Web Design Pretoria','/web-design-pretoria'], ['SEO South Africa','/seo-south-africa'], ['Web Design Johannesburg','/web-design-johannesburg']],
+        ['Links', ['Blog','/blog/'], ['Web Design Prices','/web-design-prices-south-africa'], ['Instagram','https://instagram.com/positionxero'], ['LinkedIn','https://linkedin.com/company/position-xero/'], ['TikTok','https://tiktok.com/@positionxero'], ['Facebook','https://facebook.com/positionxero'], ['Sortlist','https://www.sortlist.com/'], ['Contact us','/contact']],
+      ].map(([title, ...links]) => html`<nav aria-label="Footer ${title}"><strong>${title}</strong>${links.map(([label, href]) => html`<a href="${href.startsWith('https:') ? href : 'https://www.positionxero.com' + href}">${label}</a>`).join('')}</nav>`).join('')}
     </div>
+    <p>© 2026 POSITION XERO · CENTURION, GAUTENG, SOUTH AFRICA · <a href="https://www.positionxero.com/privacy">Privacy Policy</a> · <a href="https://www.positionxero.com/terms">Terms</a></p>
   </footer> `;

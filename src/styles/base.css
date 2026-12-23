@@ -184,16 +184,17 @@ main {
   overflow: hidden;
 }
 .hero {
-  height: 230vh;
+  height: 371.111vh;
 }
 .proof {
-  height: 680vh;
+  height: 720vh;
 }
 .position,
 .calculator {
-  height: 155vh;
+  height: 310vh;
 }
+.position { height: 360vh; }
 .method,
 .services {
-  height: 165vh;
+  height: 430vh;
 }

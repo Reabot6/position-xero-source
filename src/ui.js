@@ -40,6 +40,7 @@ function initNavigation() {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
   }
 
   toggle.addEventListener('click', () => {
@@ -47,8 +48,22 @@ function initNavigation() {
   });
   menu.addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
   });
+  window.addEventListener('resize', () => {
+    if (innerWidth > 850 && toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
+  });
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) > 3) {
+      document.body.classList.toggle('header-hidden', y > 100 && y > lastY && !document.body.classList.contains('menu-open'));
+      lastY = y;
+    }
+  }, { passive: true });
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
