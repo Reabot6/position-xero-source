@@ -30,7 +30,8 @@ test('the calculator matches the default reference values', () => {
 
 test('texture transitions are deterministic when scrolling backwards', () => {
   const middle = textureFrame(1, 0, 1.75);
-  assert.deepEqual(middle, { index: 1, fraction: .75, next: 2, previous: 1, following: 3 });
+  assert.deepEqual(middle, { index: 1, fraction: .75, next: 2, previous: 0, following: 3 });
+  assert.equal(textureFrame(1, 0, 1.25).previous, 0);
   assert.equal(textureFrame(1, 0, 6).next, 6);
   assert.equal(textureFrame(5, 0, 0).index, 7);
   assert.equal(textureFrame(5, 1.41 / 6.4, 0).index, 8);

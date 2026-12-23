@@ -90,6 +90,7 @@ export function createSculpture(width, height, onTextureLoad) {
     uResolution: { value: new THREE.Vector2() }, uTime: { value: 0 },
     uPointer: { value: new THREE.Vector2(-2, -2) },
     uMobile: { value: 0 },
+    uPhase: { value: 0 },
     uBehindPanel: { value: 0 }, uAspect: { value: width / height },
   };
   const glassMaterial = new THREE.ShaderMaterial({
@@ -107,7 +108,7 @@ export function createSculpture(width, height, onTextureLoad) {
     fragmentShader: `
       uniform sampler2D uScene, uGrain;
       uniform vec2 uResolution, uPointer;
-      uniform float uTime, uMobile, uBehindPanel, uAspect;
+      uniform float uTime, uMobile, uBehindPanel, uAspect, uPhase;
       varying vec3 vNormal, vView;
       varying vec2 vUv;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -164,7 +165,17 @@ export function createSculpture(width, height, onTextureLoad) {
         float cyan = exp(-length((uv - vec2(.67, .23)) * vec2(1.5, 1.)) * 4.);
         col += vec3(.008,.085,.10) * cyan * (.3 + grain);
         col += vec3(.015,.20,.24) * pointer * (.3 + grain);
+        // Broad reflected light moves across the glass as the X turns.
+        float blueLight = smoothstep(.55, 1.25, uPhase) * (1. - smoothstep(1.65, 2.3, uPhase));
+        float greenLight = smoothstep(1.6, 2.3, uPhase) * (1. - smoothstep(3., 3.7, uPhase));
+        float lightBand = exp(-pow(abs(ray.y + ray.x * .24 - .12) / .34, 2.));
+        float panes = .45 + .55 * smoothstep(.05, .24, abs(fract(ray.x * 5.) - .5));
+        col += (vec3(.015, .055, .65) * blueLight + vec3(.015, .28, .18) * greenLight)
+             * lightBand * panes * (.55 + .45 * ripple) * (1. - uBehindPanel);
         col += fresnel * vec3(.24,.34,.4);
+        float neutral = 1. - smoothstep(.45, 1.15, uPhase)
+                        + smoothstep(3.15, 3.7, uPhase);
+        col = mix(col, vec3(dot(col, vec3(.2126,.7152,.0722))), clamp(neutral * .9, 0., .9));
         if (uBehindPanel > .5) col = mix(col, vec3(dot(col, vec3(.2126,.7152,.0722))), .85);
         gl_FragColor = vec4(col, 1.);
         #include <tonemapping_fragment>
@@ -220,11 +231,12 @@ export function createSculpture(width, height, onTextureLoad) {
       const hero = section === 0 && progress < .4;
       const behindPanel = section === 1;
       logo.visible = hero;
-      glass.visible = hero || behindPanel;
+      glass.visible = section === 0 || behindPanel;
       const u = room.uniforms;
       u.uTime.value = reducedMotion ? 0 : time * .001;
       logoMaterial.uniforms.uTime.value = u.uTime.value;
       u.uScroll.value = motion;
+      u.uPhase.value = reducedMotion ? 0 : motion;
       u.uScene.value = section === 5 ? 2 : section === 1 ? 1 : 0;
       const frame = textureFrame(section, progress, project);
       u.uCurrent.value = images[frame.index];
@@ -232,6 +244,7 @@ export function createSculpture(width, height, onTextureLoad) {
       u.uPrevious.value = images[frame.previous];
       u.uFollowing.value = images[frame.following];
       u.uWipe.value = fade(frame.fraction, .15, .65);
+      u.uSlide.value = section === 1 ? frame.fraction : 0;
       if (!reducedMotion) {
         for (let i = trail.length - 1; i > 0; i--) trail[i].lerp(trail[i-1], .32);
         trail[0].lerp(pointer, .38);
@@ -241,18 +254,27 @@ export function createSculpture(width, height, onTextureLoad) {
       const mobile = w <= 850;
       const wide = !mobile ? fade(w / h, 1.65, 1.78) : 0;
       glassUniforms.uMobile.value = mobile ? 1 : 0;
+      glassUniforms.uPhase.value = reducedMotion ? 0 : motion;
       glassUniforms.uBehindPanel.value = behindPanel ? 1 : 0;
       glass.scale.setScalar(behindPanel ? .85 * room.uniforms.uPanelScale.value : mobile ? Math.min(1.25, .95 + w / h * .25) : 1.89 * (1 - .48 * wide));
       if (mobile && !behindPanel) glass.scale.x *= 1.4;
       glass.position.set(0, mobile ? -.25 : -.18, 0);
-      glass.rotation.set(reducedMotion ? 0 : .025 * Math.sin(time * .0007), Math.sin(motion * 1.35) * .23, 0);
-      if (hero || behindPanel) {
+      // The X turns edge-on as the demand copy crosses the viewport, then
+      // settles behind the work panels. Motion follows the smoothed scroll.
+      const turn = behindPanel ? .34 + Math.sin(motion * .8) * .12
+        : fade(motion, 1.15, 2.45) * 1.12 * (1 - fade(motion, 3.15, 3.7) * .7);
+      glass.rotation.set(
+        reducedMotion ? 0 : .035 * Math.sin(time * .0007) + turn * .09,
+        reducedMotion ? 0 : turn,
+        reducedMotion ? 0 : -.025 * turn,
+      );
+      if (glass.visible) {
         renderer.setRenderTarget(target);
         renderer.render(world, camera);
         renderer.setRenderTarget(null);
       }
       renderer.render(world, camera);
-      if (hero || behindPanel) {
+      if (glass.visible) {
         renderer.autoClear = false;
         renderer.clearDepth();
         renderer.render(glassWorld, camera);

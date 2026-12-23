@@ -167,15 +167,30 @@ export function initScenes() {
     if (scene >= 2 && scene <= 4) {
       const local = (scrollY - bounds[scene].top) / height;
       const copy = lightCopies[scene - 2];
-      const enter = 1;
+      const enter = reducedMotion.matches ? 1 : fade(local, 0, .55);
       const exit = scene === 4 ? 1 - fade(local, 1.8, 3.3) : 1;
       copy.style.opacity = enter * exit;
-      copy.style.transform = `translateY(${(1 - enter) * 28}px)`;
+      copy.style.transform = `translateY(${(1 - enter) * 20}px)`;
+      copy.style.filter = enter < 1 ? `blur(${(1 - enter) * 9}px)` : 'none';
+      const heading = copy.querySelector('h2');
+      if (heading) {
+        heading.style.clipPath = enter < 1
+          ? `inset(0 0 ${(1 - enter) * 100}% 0)` : 'none';
+      }
+      if (scene === 2 || scene === 4) {
+        const rows = copy.querySelectorAll(scene === 2 ? '.position-list > div' : '.steps article');
+        rows.forEach((row, index) => {
+          const reveal = reducedMotion.matches ? 1 : fade(local, .12 + index * .08, .42 + index * .08);
+          row.style.opacity = reveal;
+          row.style.transform = `translateY(${(1 - reveal) * 14}px)`;
+        });
+      }
       if (scene === 4) {
         [...copy.querySelectorAll('.steps article')].forEach((row, index) => {
           const leave = fade(local, 2.0 + index * .16, 2.8 + index * .16);
-          row.style.opacity = 1 - leave;
-          row.style.transform = `translateY(${-leave * 18}px)`;
+          const reveal = reducedMotion.matches ? 1 : fade(local, .12 + index * .08, .42 + index * .08);
+          row.style.opacity = reveal * (1 - leave);
+          row.style.transform = `translateY(${(1 - reveal) * 14 - leave * 18}px)`;
         });
         const remaining = 1 - fade(local, 2.1, 4.3);
         copy.closest('.sticky').style.clipPath = remaining === 1

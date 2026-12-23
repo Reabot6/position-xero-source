@@ -25,7 +25,7 @@ export function textureFrame(section, progress, project) {
   return {
     index, fraction,
     next: Math.min(last, index + 1),
-    previous: Math.max(first, index - (fraction > .5 ? 0 : 1)),
+    previous: Math.max(first, index - 1),
     following: Math.min(last, index + 2),
   };
 }

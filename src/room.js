@@ -33,6 +33,8 @@ export function createRoom() {
     uPrevious: { value: null },
     uFollowing: { value: null },
     uWipe: { value: 0 },
+    uSlide: { value: 0 },
+    uPhase: { value: 0 },
     uDensity: { value: 1 },
     uPanelScale: { value: 1 },
     uPattern: { value: pattern },
@@ -54,7 +56,7 @@ export function createRoom() {
         gl_Position = clip;
       }`,
     fragmentShader: `
-      uniform float uTime, uScroll, uScene, uWipe, uDensity, uPanelScale;
+      uniform float uTime, uScroll, uScene, uWipe, uSlide, uDensity, uPanelScale, uPhase;
       uniform vec2 uPointer[8];
       uniform sampler2D uCurrent, uNext, uPrevious, uFollowing, uPattern;
       varying vec2 vTile, vWall, vScreen;
@@ -83,10 +85,17 @@ export function createRoom() {
                         + (1. - smoothstep(.018, .024, crossCell.x)) * (1. - smoothstep(.0015, .003, crossCell.y));
         col += vec3(.055, .065, .068) * crossMark;
         col += vec3(.0009) * noise + vec3(.0008) * grain;
+        if (uScene < .5) {
+          float blue = smoothstep(.55, 1.25, uPhase) * (1. - smoothstep(1.65, 2.3, uPhase));
+          float green = smoothstep(1.6, 2.3, uPhase) * (1. - smoothstep(3., 3.7, uPhase));
+          float wash = exp(-length((vScreen - vec2(.55, .53)) * vec2(2.2, 1.5)) * 2.);
+          col += (vec3(.008, .018, .10) * blue + vec3(.004, .035, .022) * green)
+                 * wash * (.3 + grid + .4 * band);
+        }
         if (uScene > .5) {
           // The center image spans several tiles and the adjacent images wrap around the wall.
-          float wallX = vWall.x + (uScene > 1.5 ? .14 * uPanelScale : 0.);
           float spacing = (uScene > 1.5 ? 1.0 : .75) * uPanelScale;
+          float wallX = vWall.x + (uScene > 1.5 ? .14 * uPanelScale : uSlide * spacing);
           float panelIndex = floor((wallX + spacing * .5) / spacing);
           vec2 p = vec2((wallX - float(panelIndex) * spacing) / ((uScene > 1.5 ? .69 : .60) * uPanelScale) + .5, vWall.y / (7.3 * uPanelScale) + .5 + (uPanelScale < 1. ? .015 : 0.));
           float inside = step(0., p.x) * step(p.x, 1.) * step(0., p.y) * step(p.y, 1.);
@@ -96,8 +105,11 @@ export function createRoom() {
           if (panelIndex > .5) {
             vec3 following = texture2D(uFollowing, clamp(p, 0., 1.)).rgb;
             vec3 next = texture2D(uNext, clamp(p, 0., 1.)).rgb;
-            art = mix(next, following, smoothstep(.35, .65, uWipe));
+            art = uScene < 1.5 ? (panelIndex > 1.5 ? following : next)
+                               : mix(next, following, smoothstep(.35, .65, uWipe));
           }
+          if (uScene < 1.5 && abs(panelIndex) < .5)
+            art = texture2D(uCurrent, clamp(p, 0., 1.)).rgb;
           art = max(vec3(0.), (art - .18) * 1.14 + .18);
           art = clamp(mix(vec3(dot(art, vec3(.2126, .7152, .0722))), art, 1.18), 0., 1.);
           if (uScene > 1.5 && uPanelScale < 1.) art *= .20;
