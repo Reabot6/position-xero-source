@@ -10,7 +10,7 @@ An independent recreation of the Position Xero experience page, built to follow 
 
 I went back to pen and paper before trying to force the whole experience through code. I sketched the sections, mapped how they relate to one another and thought through what should move, stay fixed or change as someone scrolls. I first tried to build much of it by hand because I wanted to understand the parts I was putting together.
 
-As the 3D scene and scroll timing became more involved, I went back to the reference and studied the behavior more closely. I tested the rendering and motion in smaller pieces, then used the tools that fit each problem. That helped me refine the implementation without treating the tools as shortcuts.
+As the 3D scene and scroll timing became more involved, I went back to the reference and studied the behavior more closely. I tested the rendering and motion in smaller pieces, then used the tools that fit each problem. 
 
 ## Technology and architecture
 
