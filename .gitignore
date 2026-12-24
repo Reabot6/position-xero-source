@@ -1,7 +1,10 @@
 node_modules/
 dist/
 .vercel/
+.env
+.env.*
+!.env.example
 
-# Local reference download and investigation documentation
+# Local reference material and working notes
 /positionxero-experience-clone/
 /docs/
