@@ -4,7 +4,7 @@ An independent recreation of the Position Xero experience page, built to follow 
 
 **Reference:** [positionxero.com/experience](https://www.positionxero.com/experience)
 
-This is a portfolio recreation, not the official Position Xero website. Brand and reference media belong to their respective owners.
+
 
 ## How I approached it
 
