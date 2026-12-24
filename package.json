@@ -1,27 +1,29 @@
 {
-  "name": "position-xero-experience",
+  "name": "px-experience",
   "version": "1.0.0",
-  "description": "An independently built, scroll-driven recreation of the Position Xero experience.",
+  "description": "An independent, scroll-driven recreation of the Position Xero experience.",
   "scripts": {
     "test": "node --test",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "prettier --write index.html README.md package.json scripts/capture.mjs src test vite.config.js vercel.json",
+    "format:check": "prettier --check index.html README.md package.json scripts/capture.mjs src test vite.config.js vercel.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
-    "@fontsource/archivo": "^5.1.0",
-    "@fontsource/ibm-plex-mono": "^5.1.0",
-    "@fontsource/inter": "^5.1.0",
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "three": "^0.170.0"
   },
   "devDependencies": {
     "prettier": "3.4.2",
-    "vite": "^6.1.0"
-  }
+    "vite": "^8.4.2"
+  },
+  "type": "module"
 }
